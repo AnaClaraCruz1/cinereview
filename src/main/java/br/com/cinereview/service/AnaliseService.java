@@ -29,7 +29,7 @@ public class AnaliseService {
 
     @Transactional(readOnly = true)
     public List<Analise> listar(Long filmeId) {
-        return repository.findByFilmeId(filmeId);
+        return repository.findByFilme_Id(filmeId);
     }
 
     @Transactional(readOnly = true)
