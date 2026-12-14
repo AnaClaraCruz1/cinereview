@@ -1,65 +1,114 @@
 # CineReview
 
-Aplicação web acadêmica da UC 14 para cadastrar filmes assistidos e registrar análises sobre cada filme.
+Aplicação da UC 14 para cadastrar filmes assistidos e registrar análises. Nesta segunda atividade, o projeto também disponibiliza uma API REST com persistência em MySQL.
 
-## Requisitos da atividade
+## Funcionalidades
 
-- **Filme:** id, título, sinopse, gênero e ano de lançamento.
-- **Análise:** id, filme associado, texto da análise e nota.
-- Cadastro e listagem de filmes.
-- Página de detalhes com os dados do filme e suas análises.
-- Formulário para adicionar análises a um filme.
-- Controladores Spring MVC e páginas HTML com Thymeleaf.
-- Armazenamento exclusivamente em memória, sem banco de dados.
-
-A nota das análises é numérica, de 0 a 10. Os registros são mantidos apenas enquanto a aplicação está em execução e são apagados ao reiniciá-la, conforme o escopo da atividade.
+- Cadastro, consulta, atualização e exclusão de filmes.
+- Cadastro, consulta, atualização e exclusão de análises.
+- Associação de cada análise a um filme.
+- Interface web com Spring MVC e Thymeleaf.
+- API REST com respostas JSON.
+- Validação dos dados recebidos.
 
 ## Tecnologias
 
 - Java 17
 - Spring Boot 3.5.7
-- Spring MVC
-- Thymeleaf
-- Jakarta Bean Validation
+- Spring MVC e Spring Web
+- Spring Data JPA / Hibernate
+- MySQL 8+
 - Maven
-- JUnit 5 e Spring Boot Test
+- Jakarta Bean Validation
+- JUnit 5, MockMvc e H2 para testes automatizados
+
+## Banco de dados MySQL
+
+1. Inicie o MySQL Server.
+2. Abra o MySQL Workbench e execute o script `src/main/resources/db/schema.sql`.
+3. Por padrão, a aplicação utiliza o banco `cinereview`, usuário `root` e senha vazia.
+4. Se seu MySQL usar outra senha ou configuração, defina as variáveis de ambiente antes de executar:
+   - `CINEREVIEW_DB_URL` (opcional; padrão: `jdbc:mysql://localhost:3306/cinereview`)
+   - `CINEREVIEW_DB_USER` (padrão: `root`)
+   - `CINEREVIEW_DB_PASSWORD` (senha do seu usuário MySQL)
+
+A aplicação utiliza `spring.jpa.hibernate.ddl-auto=update`, portanto o Hibernate atualiza a estrutura das tabelas durante a inicialização. O script SQL também está incluído para criação explícita do banco e das tabelas.
 
 ## Abrir e executar no NetBeans
 
 1. Baixe o ZIP do repositório ou clone o projeto.
 2. No NetBeans, selecione **File > Open Project** e escolha a pasta que contém o arquivo `pom.xml`.
 3. Aguarde o NetBeans resolver e baixar as dependências Maven.
-4. No painel **Projects**, expanda **Source Packages** e localize a classe principal `CineReviewApplication.java`.
-5. Clique com o botão direito nessa classe e selecione **Run File**. O NetBeans iniciará a aplicação Spring Boot.
-6. Quando o Spring Boot indicar que o Tomcat iniciou na porta 8080, acesse [http://localhost:8080](http://localhost:8080).
+4. Localize a classe principal `CineReviewApplication.java`.
+5. Clique com o botão direito nela e selecione **Run File**.
+6. Acesse [http://localhost:8080](http://localhost:8080).
 
-Também é possível executar pelo terminal, na pasta do projeto:
+Para encerrar, use o botão **Stop** na janela Output do NetBeans.
 
-```bash
-mvn spring-boot:run
+## Endpoints REST
+
+A URL base da API é `http://localhost:8080/api`.
+
+### Filmes
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/filmes` | Lista todos os filmes |
+| GET | `/filmes/{id}` | Consulta um filme |
+| POST | `/filmes` | Cadastra um filme |
+| PUT | `/filmes/{id}` | Atualiza um filme |
+| DELETE | `/filmes/{id}` | Exclui um filme e suas análises |
+
+Exemplo de corpo JSON para cadastrar ou atualizar um filme:
+
+```json
+{
+  "titulo": "Central do Brasil",
+  "sinopse": "Uma mulher acompanha um menino em uma viagem pelo Brasil.",
+  "genero": "Drama",
+  "anoLancamento": 1998
+}
 ```
 
-Para encerrar a aplicação, use o botão **Stop** na janela Output do NetBeans ou pressione `Ctrl+C` no terminal.
+### Análises
 
-## Executar os testes
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/analises` | Lista todas as análises |
+| GET | `/analises/{id}` | Consulta uma análise |
+| GET | `/filmes/{filmeId}/analises` | Lista as análises de um filme |
+| POST | `/filmes/{filmeId}/analises` | Cadastra uma análise para o filme |
+| PUT | `/analises/{id}` | Atualiza o texto e a nota |
+| DELETE | `/analises/{id}` | Exclui uma análise |
 
-Na pasta que contém o `pom.xml`, execute:
+Exemplo de corpo JSON para cadastrar ou atualizar uma análise:
+
+```json
+{
+  "analise": "Uma história emocionante e muito bem construída.",
+  "nota": 9.5
+}
+```
+
+A nota deve estar entre 0 e 10. Os endpoints retornam JSON; operações de criação respondem com HTTP 201, consultas e atualizações bem-sucedidas com HTTP 200 e exclusões com HTTP 204. Recursos inexistentes retornam HTTP 404 e dados inválidos retornam HTTP 400.
+
+## Testes
+
+Os testes automatizados utilizam um banco H2 isolado, sem exigir conexão com o MySQL. Execute na pasta do projeto:
 
 ```bash
 mvn clean verify
 ```
 
-O comando compila a aplicação e executa os testes automatizados. O GitHub Actions também executa essa verificação a cada push e pull request direcionado à branch `main`.
+Os testes manuais dos endpoints devem ser realizados no Postman. As capturas de tela devem ser guardadas na pasta de evidências da entrega.
 
-## Organização do projeto
+## Estrutura
 
-- `model`: classes Filme e Analise e suas validações.
-- `service`: regras de negócio e armazenamento em memória.
-- `controller`: rotas HTTP e fluxo das páginas.
+- `model`: entidades Filme e Analise.
+- `repository`: repositórios Spring Data JPA.
+- `service`: regras de negócio e persistência.
+- `controller`: controladores web e REST.
+- `resources/db`: script SQL de criação do banco.
 - `templates`: páginas Thymeleaf.
 - `static/css`: estilos da aplicação.
-- `test`: testes unitários e testes dos fluxos web.
-
-## Observação sobre o armazenamento
-
-Este projeto não utiliza banco de dados. Filmes e análises são guardados em coleções Java na memória. Por isso, os dados desaparecem quando a aplicação é encerrada ou reiniciada. Esse comportamento é intencional e corresponde à proposta inicial da atividade.
+- `test`: testes automatizados.
