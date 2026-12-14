@@ -92,6 +92,13 @@ Exemplo de corpo JSON para cadastrar ou atualizar uma análise:
 
 A nota deve estar entre 0 e 10. Os endpoints retornam JSON; operações de criação respondem com HTTP 201, consultas e atualizações bem-sucedidas com HTTP 200 e exclusões com HTTP 204. Recursos inexistentes retornam HTTP 404 e dados inválidos retornam HTTP 400.
 
+## Testes com Postman
+
+1. Inicie o MySQL e a aplicação CineReview.
+2. No Postman, use **Import** e selecione `postman/CineReview-API.postman_collection.json`.
+3. Execute as requisições na ordem apresentada. A coleção guarda automaticamente os IDs do filme e da análise criados para reutilizá-los nas consultas, atualizações e exclusões.
+4. Registre capturas de tela das respostas de cada requisição para incluir na entrega da atividade.
+
 ## Testes
 
 Os testes automatizados utilizam um banco H2 isolado, sem exigir conexão com o MySQL. Execute na pasta do projeto:
