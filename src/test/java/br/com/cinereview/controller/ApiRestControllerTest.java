@@ -108,7 +108,8 @@ class ApiRestControllerTest {
 
         mockMvc.perform(get("/api/analises"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].analise").value("Filme divertido e marcante."));
+                .andExpect(jsonPath("$[0].analise").value("Filme divertido e marcante."))
+                .andExpect(jsonPath("$[0].filmeId").value(filme.getId()));
 
         mockMvc.perform(get("/api/filmes/{filmeId}/analises", filme.getId()))
                 .andExpect(status().isOk())
