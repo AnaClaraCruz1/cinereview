@@ -1,0 +1,295 @@
+{
+  "info": {
+    "_postman_id": "9f2c3a51-5d4e-4f8e-9c21-cinereviewapi",
+    "name": "CineReview - API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "filmeId",
+      "value": ""
+    },
+    {
+      "key": "analiseId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Filmes",
+      "item": [
+        {
+          "name": "POST - Cadastrar filme",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Central do Brasil\",\n  \"sinopse\": \"Uma mulher acompanha um menino em uma viagem pelo Brasil.\",\n  \"genero\": \"Drama\",\n  \"anoLancamento\": 1998\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/filmes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 - filme cadastrado', () => pm.response.to.have.status(201));",
+                  "const filme = pm.response.json();",
+                  "pm.collectionVariables.set('filmeId', filme.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET - Listar filmes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/filmes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 - lista de filmes', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET - Buscar filme por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/filmes/{{filmeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 - filme encontrado', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT - Atualizar filme",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Central do Brasil - atualizado\",\n  \"sinopse\": \"Sinopse atualizada para o teste da API.\",\n  \"genero\": \"Drama\",\n  \"anoLancamento\": 1998\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/filmes/{{filmeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 - filme atualizado', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Análises",
+      "item": [
+        {
+          "name": "POST - Cadastrar análise",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analise\": \"Uma história emocionante e muito bem construída.\",\n  \"nota\": 9.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/filmes/{{filmeId}}/analises"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 - análise cadastrada', () => pm.response.to.have.status(201));",
+                  "const analise = pm.response.json();",
+                  "pm.collectionVariables.set('analiseId', analise.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET - Listar análises do filme",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/filmes/{{filmeId}}/analises"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 - análises do filme', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET - Listar todas as análises",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/analises"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 - todas as análises', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET - Buscar análise por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/analises/{{analiseId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 - análise encontrada', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT - Atualizar análise",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analise\": \"Reavaliação após assistir novamente.\",\n  \"nota\": 8.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/analises/{{analiseId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 - análise atualizada', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE - Excluir análise",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/analises/{{analiseId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 - análise excluída', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DELETE - Excluir filme",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/filmes/{{filmeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 204 - filme excluído', () => pm.response.to.have.status(204));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}
