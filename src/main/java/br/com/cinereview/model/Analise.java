@@ -1,6 +1,7 @@
 package br.com.cinereview.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -49,6 +50,8 @@ public class Analise {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    @JsonProperty(value = "filmeId", access = JsonProperty.Access.READ_ONLY)
+    public Long getFilmeId() { return filme == null ? null : filme.getId(); }
     public Filme getFilme() { return filme; }
     public void setFilme(Filme filme) { this.filme = filme; }
     public String getAnalise() { return analise; }
