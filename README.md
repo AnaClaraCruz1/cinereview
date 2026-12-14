@@ -29,21 +29,17 @@ A nota das análises é numérica, de 0 a 10. Os registros são mantidos apenas 
 1. Baixe o ZIP do repositório ou clone o projeto.
 2. No NetBeans, selecione **File > Open Project** e escolha a pasta que contém o arquivo `pom.xml`.
 3. Aguarde o NetBeans resolver e baixar as dependências Maven.
-4. Para iniciar pelo NetBeans, clique com o botão direito no projeto, escolha **Run Maven > Goals** (ou a opção equivalente de execução de metas Maven) e informe:
+4. No painel **Projects**, expanda **Source Packages** e localize a classe principal `CineReviewApplication.java`.
+5. Clique com o botão direito nessa classe e selecione **Run File**. O NetBeans iniciará a aplicação Spring Boot.
+6. Quando o Spring Boot indicar que o Tomcat iniciou na porta 8080, acesse [http://localhost:8080](http://localhost:8080).
 
-   ```text
-   spring-boot:run
-   ```
-
-5. Quando o Spring Boot indicar que o Tomcat iniciou na porta 8080, acesse [http://localhost:8080](http://localhost:8080).
-
-Também é possível executar no terminal, na pasta do projeto:
+Também é possível executar pelo terminal, na pasta do projeto:
 
 ```bash
 mvn spring-boot:run
 ```
 
-Para encerrar, use o botão **Stop** na janela Output do NetBeans ou pressione `Ctrl+C` no terminal.
+Para encerrar a aplicação, use o botão **Stop** na janela Output do NetBeans ou pressione `Ctrl+C` no terminal.
 
 ## Executar os testes
 
