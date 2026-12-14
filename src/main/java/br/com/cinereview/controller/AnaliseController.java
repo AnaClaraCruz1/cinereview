@@ -7,5 +7,5 @@ public class AnaliseController {
  @PostMapping("/filmes/{id}/analises") public String salvar(@PathVariable Long id,@Valid @ModelAttribute("novaAnalise") Analise nova,BindingResult r,Model m,RedirectAttributes flash){
  var f=filmes.buscar(id);if(f.isEmpty()){flash.addFlashAttribute("erro","Filme não encontrado.");return "redirect:/";}
  if(r.hasErrors()){m.addAttribute("filme",f.get());m.addAttribute("analises",analises.listar(id));m.addAttribute("media",analises.media(id));m.addAttribute("novaAnalise",nova);return "filmes/detalhes";}
- analises.salvar(f.get(),nova);flash.addFlashAttribute("sucesso","Análise registrada!");return "redirect:/filmes/"+id;}
+ nova.setId(null);analises.salvar(f.get(),nova);flash.addFlashAttribute("sucesso","Análise registrada!");return "redirect:/filmes/"+id;}
 }
