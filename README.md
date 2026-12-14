@@ -1,33 +1,69 @@
 # CineReview
 
-Sistema web acadêmico da UC 14 para cadastro de filmes assistidos e registro de análises.
+Aplicação web acadêmica da UC 14 para cadastrar filmes assistidos e registrar análises sobre cada filme.
 
-## Requisitos atendidos
-- Model `Filme`: id, título, sinopse, gênero e ano de lançamento.
-- Model `Analise`: id, filme associado, texto da análise e nota de 0 a 10.
-- Controladores Spring MVC para cadastrar filmes, consultar detalhes e adicionar análises.
-- Páginas Thymeleaf para cadastro, catálogo, detalhes e análises.
+## Requisitos da atividade
+
+- **Filme:** id, título, sinopse, gênero e ano de lançamento.
+- **Análise:** id, filme associado, texto da análise e nota.
+- Cadastro e listagem de filmes.
+- Página de detalhes com os dados do filme e suas análises.
+- Formulário para adicionar análises a um filme.
+- Controladores Spring MVC e páginas HTML com Thymeleaf.
 - Armazenamento exclusivamente em memória, sem banco de dados.
 
+A nota das análises é numérica, de 0 a 10. Os registros são mantidos apenas enquanto a aplicação está em execução e são apagados ao reiniciá-la, conforme o escopo da atividade.
+
 ## Tecnologias
-Java 17, Spring Boot 3.5.7, Spring MVC, Thymeleaf, Bean Validation e Maven.
 
-## Executar no NetBeans
-1. Baixe ou clone o repositório.
-2. No NetBeans, use **File > Open Project** e selecione a pasta `cinereview`.
-3. Aguarde o Maven baixar as dependências.
-4. Execute `CineReviewApplication`.
-5. Acesse http://localhost:8080.
+- Java 17
+- Spring Boot 3.5.7
+- Spring MVC
+- Thymeleaf
+- Jakarta Bean Validation
+- Maven
+- JUnit 5 e Spring Boot Test
 
-No terminal: `mvn spring-boot:run`. Testes: `mvn test`.
+## Abrir e executar no NetBeans
 
-## Armazenamento
-Os registros ficam em coleções Java na memória durante a execução e são perdidos ao reiniciar a aplicação, conforme solicitado na atividade.
+1. Baixe o ZIP do repositório ou clone o projeto.
+2. No NetBeans, selecione **File > Open Project** e escolha a pasta que contém o arquivo `pom.xml`.
+3. Aguarde o NetBeans resolver e baixar as dependências Maven.
+4. Para iniciar pelo NetBeans, clique com o botão direito no projeto, escolha **Run Maven > Goals** (ou a opção equivalente de execução de metas Maven) e informe:
 
-## Estrutura
-- `model`: entidades Filme e Analise.
+   ```text
+   spring-boot:run
+   ```
+
+5. Quando o Spring Boot indicar que o Tomcat iniciou na porta 8080, acesse [http://localhost:8080](http://localhost:8080).
+
+Também é possível executar no terminal, na pasta do projeto:
+
+```bash
+mvn spring-boot:run
+```
+
+Para encerrar, use o botão **Stop** na janela Output do NetBeans ou pressione `Ctrl+C` no terminal.
+
+## Executar os testes
+
+Na pasta que contém o `pom.xml`, execute:
+
+```bash
+mvn clean verify
+```
+
+O comando compila a aplicação e executa os testes automatizados. O GitHub Actions também executa essa verificação a cada push e pull request direcionado à branch `main`.
+
+## Organização do projeto
+
+- `model`: classes Filme e Analise e suas validações.
 - `service`: regras de negócio e armazenamento em memória.
-- `controller`: requisições HTTP Spring MVC.
+- `controller`: rotas HTTP e fluxo das páginas.
 - `templates`: páginas Thymeleaf.
-- `static/css`: estilos.
-- `test`: testes unitários.
+- `static/css`: estilos da aplicação.
+- `test`: testes unitários e testes dos fluxos web.
+
+## Observação sobre o armazenamento
+
+Este projeto não utiliza banco de dados. Filmes e análises são guardados em coleções Java na memória. Por isso, os dados desaparecem quando a aplicação é encerrada ou reiniciada. Esse comportamento é intencional e corresponde à proposta inicial da atividade.
