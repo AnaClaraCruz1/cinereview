@@ -69,3 +69,25 @@ input:focus, textarea:focus, select:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Painel de integração front-end / API REST */
+.gerenciar-page{padding-bottom:25px}
+.form-crud{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:end}
+.form-crud label{font-weight:650;align-self:end}
+.form-crud input,.form-crud textarea{margin:4px 0 12px;min-width:0}
+.form-crud label[for="filme-sinopse"],.form-crud #filme-sinopse,
+.form-crud label[for="analise-texto"],.form-crud #analise-texto,
+.form-crud .acoes-form{grid-column:1/-1}
+.acoes-form{display:flex;gap:8px;flex-wrap:wrap}
+.btn-secundario{background:#43536b;color:var(--text)}
+.btn-perigo{background:#8f4148;color:#fff}
+.btn-pequeno{font-size:.82rem;padding:7px 10px;margin:3px}
+.tabela-responsiva{width:100%;overflow-x:auto;margin:16px 0 30px}
+.tabela-crud{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabela-crud th,.tabela-crud td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tabela-crud th{color:var(--gold);background:#202c3e}
+.tabela-crud td{overflow-wrap:anywhere}
+#mensagem:empty{display:none}
+#mensagem{margin:18px 0}
+[hidden]{display:none!important}
+@media(max-width:650px){.form-crud{grid-template-columns:1fr}.form-crud label,.form-crud input,.form-crud textarea,.form-crud .acoes-form{grid-column:1}.tabela-crud{min-width:620px}}
