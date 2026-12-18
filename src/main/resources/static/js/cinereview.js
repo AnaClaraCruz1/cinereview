@@ -49,7 +49,7 @@ $(function () {
         });
     }
 
-    function carregarAnalises(filmeId, titulo) {
+    function carregarTodasAnalises() {\n        $.ajax({ url: api + "/analises", method: "GET", dataType: "json" })\n            .done(function (analises) {\n                const corpo = $("#lista-analises").empty();\n                if (!analises.length) {\n                    corpo.append($("<tr>").append($("<td>").attr("colspan", 3).text("Nenhuma análise cadastrada.")));\n                    return;\n                }\n                analises.forEach(function (analise) {\n                    const linha = $("<tr>");\n                    linha.append($("<td>").text("Filme #" + analise.filmeId + " — " + analise.analise));\n                    linha.append($("<td>").text(Number(analise.nota).toFixed(1) + " / 10"));\n                    const acoes = $("<td>");\n                    acoes.append($("<button>").addClass("btn btn-pequeno").attr("type", "button")\n                        .attr("data-acao", "editar-analise").attr("data-id", analise.id).text("Editar"));\n                    acoes.append($("<button>").addClass("btn btn-pequeno btn-perigo").attr("type", "button")\n                        .attr("data-acao", "excluir-analise").attr("data-id", analise.id).text("Excluir"));\n                    linha.append(acoes);\n                    corpo.append(linha);\n                });\n            }).fail(function () { avisar("Erro ao consultar todas as análises.", true); });\n    }\n\n    function carregarAnalises(filmeId, titulo) {
         filmeSelecionado = filmeId;
         $("#filme-selecionado").text(titulo);
         $("#area-analises").prop("hidden", false);
@@ -178,7 +178,7 @@ $(function () {
         }
     });
 
-    $("#cancelar-filme").on("click", limparFilme);
+    $("#listar-todas-analises").on("click", carregarTodasAnalises);\n    $("#cancelar-filme").on("click", limparFilme);
     $("#cancelar-analise").on("click", limparAnalise);
     carregarFilmes();
 });
