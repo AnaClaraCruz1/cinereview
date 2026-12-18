@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gerenciar catálogo | CineReview</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header>
+    <a class="marca" th:href="@{/}">Cine<span>Review</span></a>
+    <nav><a th:href="@{/}">Catálogo</a><a class="btn" th:href="@{/gerenciar}">Gerenciar</a></nav>
+</header>
+<main class="gerenciar-page">
+    <section class="hero">
+        <small>PAINEL DE ADMINISTRAÇÃO</small>
+        <h1>Gerencie seu <em>catálogo.</em></h1>
+        <p>Cadastre, consulte, edite e remova filmes e análises. Todas as operações são realizadas pela API REST.</p>
+    </section>
+
+    <p id="mensagem" class="alerta" role="status" aria-live="polite"></p>
+
+    <section class="painel">
+        <h2 id="titulo-form-filme">Cadastrar filme</h2>
+        <form id="form-filme" class="form-crud">
+            <input type="hidden" id="filme-id">
+            <label for="filme-titulo">Título</label>
+            <input id="filme-titulo" maxlength="120" required>
+            <label for="filme-sinopse">Sinopse</label>
+            <textarea id="filme-sinopse" rows="3" maxlength="2000" required></textarea>
+            <label for="filme-genero">Gênero</label>
+            <input id="filme-genero" maxlength="60" required>
+            <label for="filme-ano">Ano de lançamento</label>
+            <input id="filme-ano" type="number" min="1888" max="2100" required>
+            <div class="acoes-form">
+                <button class="btn" type="submit">Salvar filme</button>
+                <button class="btn btn-secundario" type="button" id="cancelar-filme">Limpar</button>
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <h2>Filmes cadastrados</h2>
+        <div class="tabela-responsiva">
+            <table class="tabela-crud">
+                <thead><tr><th>Título</th><th>Gênero</th><th>Ano</th><th>Ações</th></tr></thead>
+                <tbody id="lista-filmes"><tr><td colspan="4">Carregando filmes...</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="area-analises" class="painel" hidden>
+        <h2>Análises de: <em id="filme-selecionado"></em></h2>
+        <form id="form-analise" class="form-crud">
+            <input type="hidden" id="analise-id">
+            <label for="analise-texto">Análise</label>
+            <textarea id="analise-texto" rows="4" maxlength="3000" required></textarea>
+            <label for="analise-nota">Nota (0 a 10)</label>
+            <input id="analise-nota" type="number" min="0" max="10" step="0.5" required>
+            <div class="acoes-form">
+                <button class="btn" type="submit">Salvar análise</button>
+                <button class="btn btn-secundario" type="button" id="cancelar-analise">Limpar</button>
+            </div>
+        </form>
+        <h3>Análises registradas</h3>
+        <div class="tabela-responsiva">
+            <table class="tabela-crud">
+                <thead><tr><th>Texto</th><th>Nota</th><th>Ações</th></tr></thead>
+                <tbody id="lista-analises"><tr><td colspan="3">Selecione um filme.</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer>CineReview · Gerenciamento integrado à API REST.</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script th:src="@{/js/cinereview.js}"></script>
+</body>
+</html>
