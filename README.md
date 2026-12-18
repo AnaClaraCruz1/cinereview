@@ -1,13 +1,13 @@
 # CineReview
 
-Aplicação da UC 14 para cadastrar filmes assistidos e registrar análises. Nesta segunda atividade, o projeto também disponibiliza uma API REST com persistência em MySQL.
+Aplicação da UC 14 para cadastrar filmes assistidos e registrar análises. O projeto disponibiliza uma API REST com persistência em MySQL e uma interface web integrada para executar as operações de cadastro, consulta, atualização e exclusão.
 
 ## Funcionalidades
 
 - Cadastro, consulta, atualização e exclusão de filmes.
 - Cadastro, consulta, atualização e exclusão de análises.
 - Associação de cada análise a um filme.
-- Interface web com Spring MVC e Thymeleaf.
+- Interface web com Spring MVC e Thymeleaf.\n- Painel de gerenciamento em `/gerenciar`, integrado à API REST com jQuery (GET, POST, PUT e DELETE) para filmes e análises.
 - API REST com respostas JSON.
 - Validação dos dados recebidos.
 
@@ -129,6 +129,6 @@ Os testes manuais dos endpoints devem ser realizados no Postman.
 - `src/main/java/.../controller`: controladores web e REST.
 - `src/main/resources/db/schema.sql`: script SQL de criação do banco.
 - `src/main/resources/templates`: páginas Thymeleaf.
-- `src/main/resources/static`: arquivos estáticos, incluindo CSS.
+- `src/main/resources/static`: arquivos estáticos, incluindo CSS e JavaScript (`js/cinereview.js`, integração jQuery).
 - `src/test`: testes automatizados.
 - `postman`: coleção de requisições REST.
