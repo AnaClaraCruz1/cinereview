@@ -24,13 +24,23 @@ Aplicação da UC 14 para cadastrar filmes assistidos e registrar análises. Nes
 
 ## Banco de dados MySQL
 
+O script SQL de criação do banco e das tabelas está versionado no repositório em:
+
+`src/main/resources/db/schema.sql`
+
+Para preparar o banco:
+
 1. Inicie o MySQL Server.
-2. Abra o MySQL Workbench e execute o script `src/main/resources/db/schema.sql`.
-3. Por padrão, a aplicação utiliza o banco `cinereview`, usuário `root` e senha vazia.
-4. Se seu MySQL usar outra senha ou configuração, defina as variáveis de ambiente antes de executar:
-   - `CINEREVIEW_DB_URL` (opcional; padrão: `jdbc:mysql://localhost:3306/cinereview`)
-   - `CINEREVIEW_DB_USER` (padrão: `root`)
-   - `CINEREVIEW_DB_PASSWORD` (senha do seu usuário MySQL)
+2. Abra o MySQL Workbench e execute o arquivo `src/main/resources/db/schema.sql`.
+3. O script cria o banco `cinereview` e as tabelas `filmes` e `analises`, incluindo a chave estrangeira entre elas.
+
+### Configuração da conexão
+
+A aplicação lê as configurações por variáveis de ambiente, sem exigir que senhas sejam gravadas no Git:
+
+- `CINEREVIEW_DB_URL` — opcional; padrão: `jdbc:mysql://localhost:3306/cinereview?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC`.
+- `MEDSINC_DB_USER` — usuário MySQL; padrão: `root`.
+- `MEDSINC_DB_PASSWORD` — senha do usuário MySQL; padrão vazio.
 
 A aplicação utiliza `spring.jpa.hibernate.ddl-auto=update`, portanto o Hibernate atualiza a estrutura das tabelas durante a inicialização. O script SQL também está incluído para criação explícita do banco e das tabelas.
 
@@ -94,12 +104,14 @@ A nota deve estar entre 0 e 10. Os endpoints retornam JSON; operações de cria�
 
 ## Testes com Postman
 
-1. Inicie o MySQL e a aplicação CineReview.
-2. No Postman, use **Import** e selecione `postman/CineReview-API.postman_collection.json`.
-3. Execute as requisições na ordem apresentada. A coleção guarda automaticamente os IDs do filme e da análise criados para reutilizá-los nas consultas, atualizações e exclusões.
-4. Registre capturas de tela das respostas de cada requisição para incluir na entrega da atividade.
+A coleção exportável está versionada em `postman/CineReview-API.postman_collection.json`.
 
-## Testes
+1. Inicie o MySQL e a aplicação CineReview.
+2. No Postman, use **Import** e selecione o arquivo da coleção.
+3. Execute as requisições na ordem apresentada: primeiro os cadastros, consultas e atualizações; por último, as exclusões. A exclusão do filme deve ser a última operação, pois também remove suas análises vinculadas.
+4. Registre as capturas de tela das respostas e do resumo da execução para incluir na entrega da atividade.
+
+## Testes automatizados
 
 Os testes automatizados utilizam um banco H2 isolado, sem exigir conexão com o MySQL. Execute na pasta do projeto:
 
@@ -107,15 +119,16 @@ Os testes automatizados utilizam um banco H2 isolado, sem exigir conexão com o 
 mvn clean verify
 ```
 
-Os testes manuais dos endpoints devem ser realizados no Postman. As capturas de tela devem ser guardadas na pasta de evidências da entrega.
+Os testes manuais dos endpoints devem ser realizados no Postman.
 
-## Estrutura
+## Estrutura do projeto
 
-- `model`: entidades Filme e Analise.
-- `repository`: repositórios Spring Data JPA.
-- `service`: regras de negócio e persistência.
-- `controller`: controladores web e REST.
-- `resources/db`: script SQL de criação do banco.
-- `templates`: páginas Thymeleaf.
-- `static/css`: estilos da aplicação.
-- `test`: testes automatizados.
+- `src/main/java/.../model`: entidades Filme e Analise.
+- `src/main/java/.../repository`: repositórios Spring Data JPA.
+- `src/main/java/.../service`: regras de negócio e persistência.
+- `src/main/java/.../controller`: controladores web e REST.
+- `src/main/resources/db/schema.sql`: script SQL de criação do banco.
+- `src/main/resources/templates`: páginas Thymeleaf.
+- `src/main/resources/static`: arquivos estáticos, incluindo CSS.
+- `src/test`: testes automatizados.
+- `postman`: coleção de requisições REST.
