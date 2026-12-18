@@ -15,5 +15,7 @@ jobs:
           java-version: "17"
           distribution: "temurin"
           cache: maven
+      - name: Check front-end JavaScript syntax
+        run: node --check src/main/resources/static/js/cinereview.js
       - name: Run tests
         run: mvn --batch-mode clean verify
