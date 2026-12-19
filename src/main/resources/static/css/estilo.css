@@ -105,3 +105,109 @@ input:focus, textarea:focus, select:focus {
  .campo-largo,.form-crud .acoes-form{grid-column:1}
  .tabela-crud{min-width:620px}
 }
+/* Temas do CineReview: claro por padrão e escuro quando o cookie "tema" indicar. */
+:root {
+    color-scheme: light;
+    --bg: #f5f3ee;
+    --panel: #ffffff;
+    --text: #252a32;
+    --muted: #687386;
+    --gold: #9a6b20;
+    --line: #d9dce2;
+    --header-bg: #ffffff;
+    --input-bg: #ffffff;
+    --poster-start: #e3e8ef;
+    --poster-end: #cbd4e0;
+    --table-head: #eef1f5;
+    --row-hover: rgba(30, 40, 55, .045);
+    --alert-bg: #e7f5ec;
+    --alert-text: #21613b;
+    --error-bg: #fae9e9;
+    --error-text: #9d3434;
+    --secondary-bg: #53657c;
+    --secondary-text: #ffffff;
+    --danger-bg: #a33e48;
+    --danger-text: #ffffff;
+    --visited-link: #815a20;
+    --shadow: rgba(30, 40, 55, .12);
+}
+
+html[data-tema="escuro"] {
+    color-scheme: dark;
+    --bg: #10151f;
+    --panel: #1b2636;
+    --text: #f5f2eb;
+    --muted: #aab4c3;
+    --gold: #d9b36c;
+    --line: #344257;
+    --header-bg: #121a27;
+    --input-bg: #151f2e;
+    --poster-start: #40516b;
+    --poster-end: #202b3b;
+    --table-head: #202c3e;
+    --row-hover: rgba(255, 255, 255, .025);
+    --alert-bg: #193729;
+    --alert-text: #a5e2b8;
+    --error-bg: #402329;
+    --error-text: #ffaaaa;
+    --secondary-bg: #43536b;
+    --secondary-text: #f5f2eb;
+    --danger-bg: #8f4148;
+    --danger-text: #ffffff;
+    --visited-link: #c9a66a;
+    --shadow: rgba(0, 0, 0, .22);
+}
+
+/* Componentes que antes tinham cores fixas agora acompanham o tema. */
+body { background: var(--bg); color: var(--text); }
+header { background: var(--header-bg); }
+header a { color: var(--muted); }
+.marca { color: var(--text); }
+.hero { border-bottom-color: var(--line); }
+input, textarea, select {
+    background: var(--input-bg);
+    border-color: var(--line);
+    color: var(--text);
+}
+.poster {
+    background: radial-gradient(var(--poster-start), var(--poster-end));
+    color: var(--gold);
+}
+.vazio {
+    background: var(--panel);
+    border-color: var(--line);
+}
+.vazio p, .hero p, .form-page p { color: var(--muted); }
+.alerta { background: var(--alert-bg); color: var(--alert-text); }
+.alerta.erro, .erro { background: var(--error-bg); color: var(--error-text); }
+.gerenciar-page .painel { box-shadow: 0 12px 32px var(--shadow); }
+.form-crud .campo-form input,
+.form-crud .campo-form textarea {
+    background: var(--input-bg);
+    border-color: var(--line);
+    color: var(--text);
+}
+.btn-secundario { background: var(--secondary-bg); color: var(--secondary-text); }
+.btn-perigo { background: var(--danger-bg); color: var(--danger-text); }
+.tabela-crud { background: var(--panel); border-color: var(--line); }
+.tabela-crud th {
+    color: var(--gold);
+    background: var(--table-head);
+}
+.tabela-crud th, .tabela-crud td { border-bottom-color: var(--line); }
+.tabela-crud tbody tr:hover { background: var(--row-hover); }
+a:not(.btn):visited { color: var(--visited-link); }
+
+/* Controle de tema presente em todas as páginas. */
+.btn-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+.btn-tema .tema-icone { font-size: 1.05rem; line-height: 1; }
+@media (max-width: 650px) {
+    header { height: auto; min-height: 72px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+    header nav { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn-tema { padding: 8px 10px; }
+}
