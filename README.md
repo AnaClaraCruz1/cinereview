@@ -1,6 +1,6 @@
 # CineReview
 
-Aplicação desenvolvida para a UC 14, com o objetivo de cadastrar filmes assistidos e registrar análises. O sistema reúne uma API REST, persistência em banco de dados MySQL e uma interface web que consome os serviços da própria API.
+Aplicação web desenvolvida para a UC 14. O sistema permite cadastrar filmes assistidos, registrar análises e consultar as avaliações. Reúne uma API REST, persistência em MySQL e uma interface web construída com Spring MVC e Thymeleaf.
 
 ## Funcionalidades
 
@@ -9,7 +9,8 @@ Aplicação desenvolvida para a UC 14, com o objetivo de cadastrar filmes assist
 - Associação das análises aos respectivos filmes.
 - Catálogo web com busca por título e filtro por gênero.
 - Painel de gerenciamento em `/gerenciar`, integrado à API REST por JavaScript e jQuery.
-- Comunicação com a API usando os métodos GET, POST, PUT e DELETE.
+- Alternância entre tema claro e tema escuro em todas as páginas.
+- Preferência de tema armazenada em cookie por até um ano, mantendo a escolha ao navegar e retornar ao sistema.
 - Validação dos dados enviados.
 
 ## Tecnologias utilizadas
@@ -25,24 +26,24 @@ Aplicação desenvolvida para a UC 14, com o objetivo de cadastrar filmes assist
 
 ## Banco de dados
 
-O projeto inclui o script SQL para criar o banco e as tabelas:
+O script SQL para criar o banco e as tabelas está em:
 
 `src/main/resources/db/schema.sql`
 
-Para preparar o banco de dados:
+Para preparar o banco:
 
 1. Inicie o serviço do MySQL.
 2. Abra o MySQL Workbench e conecte-se ao servidor.
 3. Abra o arquivo `src/main/resources/db/schema.sql` e execute o script.
 4. O script cria o banco `cinereview`, as tabelas `filmes` e `analises` e a chave estrangeira que relaciona cada análise a um filme.
 
-A aplicação utiliza o Hibernate com a opção `spring.jpa.hibernate.ddl-auto=update`, que atualiza a estrutura das tabelas durante a inicialização. Mesmo assim, o script SQL foi mantido no projeto para permitir a criação explícita do banco solicitado na atividade.
+A aplicação utiliza o Hibernate com `spring.jpa.hibernate.ddl-auto=update`, que atualiza a estrutura das tabelas durante a inicialização. O script SQL permanece no projeto para permitir a criação explícita do banco.
 
 ### Configuração da conexão
 
-As configurações da conexão ficam em `src/main/resources/application.properties`. Por padrão, a aplicação utiliza o banco `cinereview` no servidor local MySQL, com o usuário `root` e senha vazia.
+As configurações ficam em `src/main/resources/application.properties`. Por padrão, a aplicação utiliza o banco `cinereview` no MySQL local, com o usuário `root` e senha vazia.
 
-Se necessário, os valores podem ser definidos por variáveis de ambiente:
+Se necessário, configure as variáveis de ambiente:
 
 - `CINEREVIEW_DB_URL`: endereço de conexão com o banco.
 - `MEDSINC_DB_USER`: usuário do MySQL (padrão: `root`).
@@ -50,16 +51,22 @@ Se necessário, os valores podem ser definidos por variáveis de ambiente:
 
 ## Como abrir e executar no NetBeans
 
-1. Extraia o arquivo ZIP do projeto para uma pasta do computador.
+1. Extraia o ZIP do projeto para uma pasta do computador.
 2. Abra o NetBeans e selecione **File > Open Project**.
 3. Escolha a pasta do CineReview que contém o arquivo `pom.xml`.
 4. Aguarde o NetBeans reconhecer o projeto e resolver as dependências.
 5. Selecione o projeto CineReview e clique em **Run Project** (ou use o botão verde **Run**).
-6. Aguarde a inicialização da aplicação. Quando o Spring Boot indicar que o servidor iniciou, abra o navegador e acesse [http://localhost:8080](http://localhost:8080).
+6. Aguarde a inicialização do Spring Boot e acesse [http://localhost:8080](http://localhost:8080).
 
-Para acessar o painel integrado à API, utilize [http://localhost:8080/gerenciar](http://localhost:8080/gerenciar).
+O painel integrado à API está disponível em [http://localhost:8080/gerenciar](http://localhost:8080/gerenciar).
 
-Antes de iniciar a aplicação, confirme que o MySQL está em execução e que o banco foi criado pelo script SQL. Para encerrar, utilize o botão **Stop** na janela **Output** do NetBeans.
+Antes de iniciar, confirme que o MySQL está em execução e que o banco foi criado pelo script SQL. Para encerrar, utilize o botão **Stop** na janela **Output** do NetBeans.
+
+## Alternância de tema
+
+O botão **Tema claro/Tema escuro**, disponível no cabeçalho das páginas, alterna a aparência do sistema. A escolha é gravada no cookie `tema`, com validade de um ano e escopo para o site. Ao abrir outra página ou atualizar o navegador, o JavaScript lê o cookie e aplica a preferência salva. Se ainda não existir uma escolha, o sistema inicia no tema claro.
+
+Para conferir o cookie no navegador, abra as ferramentas de desenvolvedor (F12), acesse **Application > Storage > Cookies** (no Chrome) e localize o cookie `tema`. O valor esperado é `claro` ou `escuro`.
 
 ## Endpoints da API REST
 
@@ -106,19 +113,25 @@ Exemplo de JSON para cadastrar ou atualizar uma análise:
 }
 ```
 
-A nota deve estar entre 0 e 10. As operações de criação retornam HTTP 201; consultas e atualizações bem-sucedidas retornam HTTP 200; e exclusões bem-sucedidas retornam HTTP 204. Quando aplicável, recursos inexistentes retornam HTTP 404 e dados inválidos retornam HTTP 400.
+A nota deve estar entre 0 e 10. As operações de criação retornam HTTP 201; consultas e atualizações bem-sucedidas retornam HTTP 200; exclusões bem-sucedidas retornam HTTP 204. Quando aplicável, recursos inexistentes retornam HTTP 404 e dados inválidos retornam HTTP 400.
 
 ## Coleção do Postman
 
-A coleção utilizada para testar a API está disponível em `postman/CineReview-API.postman_collection.json`. Para utilizá-la, importe o arquivo pelo botão **Import** do Postman, inicie o MySQL e a aplicação e execute as requisições. Recomenda-se realizar as exclusões por último, pois a exclusão de um filme também remove as análises vinculadas.
+A coleção utilizada para testar a API está em `postman/CineReview-API.postman_collection.json`. Importe o arquivo pelo botão **Import** do Postman, inicie o MySQL e a aplicação e execute as requisições. Recomenda-se realizar as exclusões por último, pois excluir um filme também remove as análises vinculadas.
 
-## Testes automatizados
+## Testes e geração do WAR
 
-Os testes automatizados utilizam o banco H2 isolado e não dependem de uma conexão com o MySQL. Para executá-los, abra um terminal na pasta do projeto e rode:
+Os testes automatizados utilizam o banco H2 isolado e não dependem de conexão com o MySQL. Na pasta que contém o `pom.xml`, execute:
 
 ```bash
 mvn clean verify
 ```
+
+O projeto está configurado para gerar um arquivo WAR. Após a compilação, o pacote será criado em:
+
+`target/cinereview.war`
+
+O WAR pode ser implantado em um servidor compatível com Servlet 6.0, como Apache Tomcat 10.1. Para executar o pacote em um servidor, configure também as variáveis de conexão com o MySQL no ambiente de implantação. O WAR gerado pelo Spring Boot também é executável com `java -jar target/cinereview.war`.
 
 ## Organização dos arquivos
 
@@ -128,6 +141,7 @@ mvn clean verify
 - `src/main/java/.../controller`: controladores das páginas web e da API REST.
 - `src/main/resources/db/schema.sql`: script SQL de criação do banco e das tabelas.
 - `src/main/resources/templates`: páginas da aplicação.
-- `src/main/resources/static`: arquivos CSS e JavaScript, incluindo a integração com jQuery.
+- `src/main/resources/static/css`: folha de estilos dos temas claro e escuro.
+- `src/main/resources/static/js`: scripts de interação, tema e integração com a API.
 - `src/test`: testes automatizados.
 - `postman`: coleção de requisições para testar a API.
