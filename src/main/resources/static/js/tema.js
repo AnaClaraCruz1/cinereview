@@ -38,6 +38,7 @@
     aplicarTema(temaSalvo === "escuro" ? "escuro" : "claro");
 
     document.addEventListener("DOMContentLoaded", function () {
+        aplicarTema(lerCookie(COOKIE_NAME) === "escuro" ? "escuro" : "claro");
         const botao = document.getElementById("alternar-tema");
         if (!botao) return;
 
