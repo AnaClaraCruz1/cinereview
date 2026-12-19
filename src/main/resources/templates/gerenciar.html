@@ -24,14 +24,22 @@
         <h2 id="titulo-form-filme">Cadastrar filme</h2>
         <form id="form-filme" class="form-crud">
             <input type="hidden" id="filme-id">
-            <label for="filme-titulo">Título</label>
-            <input id="filme-titulo" maxlength="120" required>
-            <label for="filme-sinopse">Sinopse</label>
-            <textarea id="filme-sinopse" rows="3" maxlength="2000" required></textarea>
-            <label for="filme-genero">Gênero</label>
-            <input id="filme-genero" maxlength="60" required>
-            <label for="filme-ano">Ano de lançamento</label>
-            <input id="filme-ano" type="number" min="1888" max="2100" required>
+            <div class="campo-form">
+                <label for="filme-titulo">Título</label>
+                <input id="filme-titulo" maxlength="120" placeholder="Ex.: Interestelar" required>
+            </div>
+            <div class="campo-form campo-largo">
+                <label for="filme-sinopse">Sinopse</label>
+                <textarea id="filme-sinopse" rows="4" maxlength="2000" placeholder="Descreva brevemente a história do filme..." required></textarea>
+            </div>
+            <div class="campo-form">
+                <label for="filme-genero">Gênero</label>
+                <input id="filme-genero" maxlength="60" placeholder="Ex.: Ficção científica" required>
+            </div>
+            <div class="campo-form">
+                <label for="filme-ano">Ano de lançamento</label>
+                <input id="filme-ano" type="number" min="1888" max="2100" placeholder="Ex.: 2014" required>
+            </div>
             <div class="acoes-form">
                 <button class="btn" type="submit">Salvar filme</button>
                 <button class="btn btn-secundario" type="button" id="cancelar-filme">Limpar</button>
@@ -53,10 +61,14 @@
         <h2>Análises de: <em id="filme-selecionado"></em></h2>
         <form id="form-analise" class="form-crud">
             <input type="hidden" id="analise-id">
-            <label for="analise-texto">Análise</label>
-            <textarea id="analise-texto" rows="4" maxlength="3000" required></textarea>
-            <label for="analise-nota">Nota (0 a 10)</label>
-            <input id="analise-nota" type="number" min="0" max="10" step="0.5" required>
+            <div class="campo-form campo-largo">
+                <label for="analise-texto">Análise</label>
+                <textarea id="analise-texto" rows="4" maxlength="3000" placeholder="Escreva sua avaliação sobre o filme..." required></textarea>
+            </div>
+            <div class="campo-form">
+                <label for="analise-nota">Nota (0 a 10)</label>
+                <input id="analise-nota" type="number" min="0" max="10" step="0.5" placeholder="Ex.: 8,5" required>
+            </div>
             <div class="acoes-form">
                 <button class="btn" type="submit">Salvar análise</button>
                 <button class="btn btn-secundario" type="button" id="cancelar-analise">Limpar</button>
