@@ -10,6 +10,7 @@
     <groupId>br.com.cinereview</groupId>
     <artifactId>cinereview</artifactId>
     <version>1.0.0</version>
+    <packaging>war</packaging>
     <name>CineReview</name>
     <properties>
         <java.version>17</java.version>
@@ -18,6 +19,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -48,6 +54,7 @@
         </dependency>
     </dependencies>
     <build>
+        <finalName>cinereview</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
